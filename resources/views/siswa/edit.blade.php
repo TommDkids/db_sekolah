@@ -6,60 +6,23 @@
     <title>Edit Data Siswa</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #ff0000, #000000, #ff0000);
-        }
-        .card {
-            width: 100%;
-            max-width: 420px;
-            background: #fff;
-            border-radius: 18px;
-            padding: 32px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
-            animation: muncul .5s ease;
-        }
-        @keyframes muncul {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .ikon { font-size: 42px; text-align: center; }
-        h1 { text-align: center; font-size: 24px; color: #1f2937; margin-top: 6px; }
-        .sub { text-align: center; color: #6b7280; font-size: 14px; margin: 4px 0 24px; }
-        .grup { margin-bottom: 16px; }
-        label { display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px; }
-        input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 2px solid #e5e7eb;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-            transition: .2s;
-        }
-        input:focus { border-color: #080808; box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.15); }
-        .error { display: block; color: #dc2626; font-size: 13px; margin-top: 4px; }
-        button {
-            width: 100%;
-            margin-top: 8px;
-            padding: 13px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #000000, #ff0000);
-            color: #fff;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: .2s;
-        }
-        button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 70, 229, .4); }
-        .kembali { display: block; text-align: center; margin-top: 16px; color: #6366f1; text-decoration: none; font-size: 14px; }
-        .kembali:hover { text-decoration: underline; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 16px; color: #f4f4f5; background: radial-gradient(circle at 50% 0%, #3f0a0f, #070707 65%); }
+        .card { width: 100%; max-width: 440px; padding: 40px 36px; border-radius: 22px; background: rgba(18,18,20,.92); border: 1px solid rgba(220,38,38,.28); box-shadow: 0 30px 70px rgba(0,0,0,.7), 0 0 60px rgba(185,28,28,.15); position: relative; overflow: hidden; animation: muncul .6s ease; }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #dc2626, transparent); }
+        @keyframes muncul { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+        .ikon { width: 68px; height: 68px; margin: 0 auto 16px; display: grid; place-items: center; font-size: 30px; border-radius: 50%; border: 1px solid rgba(220,38,38,.5); background: rgba(220,38,38,.1); }
+        h1 { text-align: center; font: 600 27px Georgia, serif; letter-spacing: .5px; }
+        .sub { text-align: center; color: #a1a1aa; font-size: 14px; margin: 8px 0 28px; }
+        .grup { margin-bottom: 18px; }
+        label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #f87171; margin-bottom: 8px; }
+        input { width: 100%; padding: 13px 15px; font-size: 15px; color: #fff; background: #0c0c0e; border: 1px solid #2a2a2e; border-radius: 10px; outline: none; transition: .25s; }
+        input::placeholder { color: #52525b; }
+        input:focus { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,.15); }
+        .error { display: block; color: #fca5a5; font-size: 13px; margin-top: 6px; }
+        button { width: 100%; margin-top: 10px; padding: 14px; border: 0; border-radius: 10px; font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #dc2626, #7f1d1d); cursor: pointer; transition: .25s; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(220,38,38,.35); }
+        .kembali { display: block; text-align: center; margin-top: 20px; font-size: 14px; color: #a1a1aa; text-decoration: none; transition: .2s; }
+        .kembali:hover { color: #f87171; }
     </style>
 </head>
 <body>
@@ -90,7 +53,7 @@
                 @error('kelas') <span class="error">{{ $message }}</span> @enderror
             </div>
 
-            <button type="submit">🔄 Update</button>
+            <button type="submit">Update</button>
         </form>
 
         <a href="{{ url('/siswa') }}" class="kembali">← Kembali</a>
